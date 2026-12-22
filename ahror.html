@@ -1,0 +1,1237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <title>smart gadjetlar sotiladigan online market</title>
+</head>
+<body>
+    <!DOCTYPE html>
+<html lang="uz" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>SMART STORE UZ — 50+ Smart Texnika Do'koni</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet" />
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Inter', 'system-ui', '-apple-system', 'sans-serif'],
+          },
+          colors: {
+            ink: '#0B0D12',
+            surface: '#F4F5F7',
+            accent: '#0A66FF',
+            uzum: '#7000FF',
+          },
+        },
+      },
+    };
+  </script>
+  <style>
+    body {
+      background-color: #F4F5F7;
+      color: #0B0D12;
+      -webkit-font-smoothing: antialiased;
+    }
+    .glass-nav {
+      background: rgba(255, 255, 255, 0.88);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+    }
+    .product-card {
+      transition: transform 0.22s cubic-bezier(0.22, 1, 0.36, 1), box-shadow 0.22s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .product-card:hover {
+      transform: translateY(-4px);
+      box-shadow: 0 22px 40px -20px rgba(11, 13, 18, 0.18);
+    }
+    .product-card:hover .product-visual img {
+      transform: scale(1.05);
+    }
+    .product-visual img {
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+    .no-scrollbar::-webkit-scrollbar {
+      display: none;
+    }
+    .no-scrollbar {
+      -ms-overflow-style: none;
+      scrollbar-width: none;
+    }
+    @keyframes slideInRight {
+      from { transform: translateX(100%); }
+      to { transform: translateX(0); }
+    }
+    .drawer-enter {
+      animation: slideInRight 0.24s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+    @keyframes toastPop {
+      0% { opacity: 0; transform: translateY(16px) scale(0.96); }
+      100% { opacity: 1; transform: translateY(0) scale(1); }
+    }
+    .toast-enter {
+      animation: toastPop 0.22s cubic-bezier(0.22, 1, 0.36, 1) forwards;
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- Top Announcement Bar -->
+  <div class="bg-ink text-white text-xs sm:text-sm py-2 px-4 text-center font-medium">
+    Barcha 50 ta smart mahsulotga 24 oy rasmiy kafolat • O'zbekiston bo'ylab bepul yetkazib berish •
+    <span class="text-sky-300 font-semibold">iPhone 17 Pro Max — 25 000 000 so'm</span>
+  </div>
+
+  <!-- Sticky Glass Header -->
+  <header class="sticky top-0 z-40 glass-nav border-b border-slate-200/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-16 flex items-center justify-between gap-3">
+      <!-- Brand Logo -->
+      <a href="#" class="flex items-center gap-2.5 shrink-0">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-ink to-slate-800 text-white flex items-center justify-center font-black text-sm tracking-tight shadow-sm">
+          S<span class="text-sky-400">17</span>
+        </div>
+        <div class="leading-tight">
+          <div class="font-extrabold text-sm sm:text-base tracking-tight text-ink">
+            SMART STORE <span class="text-accent">UZ</span>
+          </div>
+          <div class="text-[10px] uppercase tracking-widest text-slate-500 font-semibold">50 Smart Mahsulot</div>
+        </div>
+      </a>
+
+      <!-- Desktop Search -->
+      <div class="hidden md:flex flex-1 max-w-md relative">
+        <input
+          id="searchInputDesktop"
+          type="text"
+          placeholder="iPhone 17, MacBook, Watch, kompyuter qidiring..."
+          class="w-full bg-slate-100/90 hover:bg-slate-100 focus:bg-white text-sm rounded-xl pl-10 pr-4 py-2.5 border border-slate-200/80 focus:border-accent focus:outline-none transition"
+        />
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+        </svg>
+      </div>
+
+      <!-- Header Actions -->
+      <div class="flex items-center gap-2">
+        <button
+          id="wishlistToggleBtn"
+          type="button"
+          class="relative flex items-center gap-1.5 px-3 py-2 rounded-xl border border-slate-200 bg-white hover:bg-slate-50 text-sm font-semibold transition"
+          aria-label="Sevimlilar"
+        >
+          <svg class="w-4 h-4 text-rose-500" fill="currentColor" viewBox="0 0 24 24">
+            <path d="M12 21.35l-1.45-1.32C5.4 15.36 2 12.28 2 8.5 2 5.42 4.42 3 7.5 3c1.74 0 3.41.81 4.5 2.09C13.09 3.81 14.76 3 16.5 3 19.58 3 22 5.42 22 8.5c0 3.78-3.4 6.86-8.55 11.54L12 21.35z" />
+          </svg>
+          <span class="hidden sm:inline">Sevimli</span>
+          <span id="wishlistCount" class="text-xs font-bold bg-rose-50 text-rose-600 px-1.5 py-0.5 rounded-md min-w-[20px] text-center">0</span>
+        </button>
+
+        <button
+          id="cartToggleBtn"
+          type="button"
+          class="relative flex items-center gap-2 px-3.5 py-2 rounded-xl bg-ink hover:bg-accent text-white text-sm font-semibold transition shadow-sm"
+          aria-label="Savatcha"
+        >
+          <svg class="w-4 h-4" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+            <path stroke-linecap="round" stroke-linejoin="round" d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
+          <span class="hidden sm:inline">Savat</span>
+          <span id="cartCount" class="text-xs font-bold bg-white text-ink px-1.5 py-0.5 rounded-md min-w-[20px] text-center">0</span>
+        </button>
+      </div>
+    </div>
+
+    <!-- Mobile Search -->
+    <div class="md:hidden px-4 pb-3">
+      <div class="relative">
+        <input
+          id="searchInputMobile"
+          type="text"
+          placeholder="Mahsulot qidiring (masalan: iPhone 17)..."
+          class="w-full bg-slate-100 text-sm rounded-xl pl-10 pr-4 py-2.5 border border-slate-200 focus:bg-white focus:border-accent focus:outline-none"
+        />
+        <svg class="w-4 h-4 text-slate-400 absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none" fill="none" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+          <path stroke-linecap="round" stroke-linejoin="round" d="M21 21l-4.35-4.35m0 0A7.5 7.5 0 104.5 4.5a7.5 7.5 0 0012.15 12.15z" />
+        </svg>
+      </div>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6 pb-8 w-full">
+    <div class="rounded-3xl bg-ink text-white overflow-hidden grid grid-cols-1 lg:grid-cols-12 items-center border border-slate-800 shadow-2xl">
+      <div class="lg:col-span-7 p-6 sm:p-10 lg:p-12 space-y-5">
+        <div class="inline-flex items-center gap-2 px-3 py-1 rounded-full bg-white/10 border border-white/15 text-xs font-medium text-sky-300">
+          <span class="w-2 h-2 rounded-full bg-emerald-400 animate-pulse"></span>
+          Apple &amp; Uzum uslubidagi zamonaviy do'kon
+        </div>
+        <h1 class="text-3xl sm:text-5xl font-black tracking-tight leading-[1.06]">
+          iPhone 17, Smart soat, Noutbuk va Kompyuterlar.
+        </h1>
+        <p class="text-slate-300 text-sm sm:text-base max-w-xl leading-relaxed">
+          Haqiqiy 1:1 mahsulot suratlari, tezkor savatcha va shaffof narxlar. Flagman
+          <strong class="text-white">iPhone 17 Pro Max</strong> atigi
+          <strong class="text-sky-300">25 000 000 so'm</strong>.
+        </p>
+        <div class="flex flex-wrap items-center gap-3 pt-1">
+          <button
+            id="heroBuyIphone17"
+            type="button"
+            class="px-5 py-3 rounded-xl bg-accent hover:bg-blue-500 text-white font-bold text-sm transition shadow-lg shadow-blue-600/30"
+          >
+            iPhone 17 ni savatga qo'shish
+          </button>
+          <a
+            href="#catalog"
+            class="px-5 py-3 rounded-xl bg-white/10 hover:bg-white/15 text-white font-semibold text-sm border border-white/15 transition"
+          >
+            Barcha 50 ta mahsulot
+          </a>
+        </div>
+        <div class="grid grid-cols-3 gap-4 pt-4 border-t border-white/10 max-w-md text-left">
+          <div>
+            <div class="text-xl sm:text-2xl font-extrabold">50</div>
+            <div class="text-xs text-slate-400">Smart mahsulot</div>
+          </div>
+          <div>
+            <div class="text-xl sm:text-2xl font-extrabold">1:1</div>
+            <div class="text-xs text-slate-400">Haqiqiy rasm</div>
+          </div>
+          <div>
+            <div class="text-xl sm:text-2xl font-extrabold">Bepul</div>
+            <div class="text-xs text-slate-400">Yetkazib berish</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Featured 1:1 Real Photo Card -->
+      <div class="lg:col-span-5 p-6 sm:p-10 flex items-center justify-center bg-gradient-to-br from-slate-900 via-slate-900 to-blue-950/70">
+        <div class="w-full max-w-[350px] rounded-3xl bg-white/5 border border-white/10 p-4 flex flex-col gap-4">
+          <div class="w-full flex items-center justify-between text-xs text-slate-300">
+            <span class="px-2.5 py-1 rounded-lg bg-accent/20 text-sky-300 border border-sky-400/20 font-bold">FLAGMAN</span>
+            <span class="font-extrabold text-white">25 000 000 so'm</span>
+          </div>
+          <div id="heroIphoneArt" class="w-full aspect-square rounded-2xl overflow-hidden bg-slate-800 shadow-2xl cursor-pointer"></div>
+          <div class="w-full flex items-center justify-between gap-2">
+            <div>
+              <div class="text-sm font-bold text-white">iPhone 17 Pro Max</div>
+              <div class="text-xs text-slate-400">Titan • 256GB • A19 Pro</div>
+            </div>
+            <button
+              id="heroQuickView"
+              type="button"
+              class="px-3.5 py-2 rounded-xl bg-white text-ink text-xs font-bold hover:bg-slate-100 transition shrink-0"
+            >
+              Batafsil
+            </button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catalog Controls & Grid -->
+  <main id="catalog" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pb-20 flex-1 w-full">
+    <div class="flex flex-col lg:flex-row lg:items-center lg:justify-between gap-4 mb-6">
+      <!-- Category Tabs -->
+      <div id="categoryTabs" class="flex items-center gap-2 overflow-x-auto no-scrollbar pb-1"></div>
+
+      <!-- Sort & Results Count -->
+      <div class="flex items-center justify-between lg:justify-end gap-3">
+        <span id="resultsCount" class="text-xs sm:text-sm text-slate-500 font-medium whitespace-nowrap">50 ta mahsulot</span>
+        <select
+          id="sortSelect"
+          class="bg-white border border-slate-200 rounded-xl px-3.5 py-2 text-xs sm:text-sm font-medium text-ink focus:outline-none focus:border-accent"
+        >
+          <option value="featured">Saralash: Tavsiya etilgan</option>
+          <option value="price-asc">Narx: Arzondan qimmatga</option>
+          <option value="price-desc">Narx: Qimmatdan arzonga</option>
+          <option value="name-asc">Nomi: A–Z</option>
+        </select>
+      </div>
+    </div>
+
+    <!-- 1:1 Products Grid -->
+    <div id="productsGrid" class="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-3 xl:grid-cols-4 gap-5"></div>
+
+    <!-- Empty State -->
+    <div id="emptyState" class="hidden text-center py-20 bg-white rounded-3xl border border-slate-200/80">
+      <div class="text-lg font-bold text-ink mb-1">Mahsulot topilmadi</div>
+      <p class="text-sm text-slate-500 mb-4">Qidiruv so'zini o'zgartiring yoki boshqa kategoriyani tanlang.</p>
+      <button id="resetFiltersBtn" type="button" class="px-4 py-2 rounded-xl bg-ink text-white text-sm font-semibold hover:bg-accent transition">
+        Filtrlarni tozalash
+      </button>
+    </div>
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-white border-t border-slate-200/80 py-10 px-4 sm:px-6 lg:px-8">
+    <div class="max-w-7xl mx-auto flex flex-col sm:flex-row items-start sm:items-center justify-between gap-4">
+      <div>
+        <div class="font-extrabold text-base text-ink">SMART STORE <span class="text-accent">UZ</span></div>
+        <p class="text-xs text-slate-500 mt-1">50 ta smart mahsulot • Smartfonlar, Smart soatlar, Noutbuklar, Kompyuterlar va Aksessuarlar.</p>
+      </div>
+      <div class="text-xs text-slate-500">
+        Narxlar O'zbekiston so'mida ko'rsatilgan • © 2026 SMART STORE UZ
+      </div>
+    </div>
+  </footer>
+
+  <!-- Quick View Modal -->
+  <div id="quickViewModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-2xl w-full max-h-[92vh] overflow-y-auto border border-slate-200 shadow-2xl grid grid-cols-1 md:grid-cols-2">
+      <div class="aspect-square bg-slate-100 overflow-hidden relative">
+        <div id="qvArt" class="w-full h-full"></div>
+        <span id="qvBadge" class="absolute top-4 left-4 px-2.5 py-1 rounded-lg bg-ink/90 text-white text-xs font-bold backdrop-blur-sm"></span>
+      </div>
+      <div class="p-6 flex flex-col justify-between gap-4">
+        <div class="space-y-3">
+          <div class="flex items-start justify-between gap-2">
+            <div>
+              <div id="qvCategory" class="text-xs uppercase tracking-wider font-bold text-accent"></div>
+              <h3 id="qvTitle" class="text-xl font-extrabold text-ink leading-snug mt-0.5"></h3>
+            </div>
+            <button id="qvCloseBtn" type="button" class="p-2 rounded-xl hover:bg-slate-100 text-slate-500 font-bold" aria-label="Yopish">✕</button>
+          </div>
+          <div id="qvPrice" class="text-2xl font-black text-ink"></div>
+          <p id="qvDesc" class="text-sm text-slate-600 leading-relaxed"></p>
+
+          <!-- Interactive Variant Selectors -->
+          <div id="qvOptions" class="space-y-3 pt-1"></div>
+
+          <!-- Specs -->
+          <div id="qvSpecs" class="grid grid-cols-2 gap-2 pt-1 text-xs"></div>
+        </div>
+
+        <div class="flex items-center gap-2 pt-2 border-t border-slate-100">
+          <button
+            id="qvAddToCartBtn"
+            type="button"
+            class="flex-1 py-3 rounded-xl bg-ink hover:bg-accent text-white font-bold text-sm transition"
+          >
+            Savatga qo'shish
+          </button>
+          <button
+            id="qvWishlistBtn"
+            type="button"
+            class="px-4 py-3 rounded-xl border border-slate-200 hover:bg-slate-50 text-base font-bold transition"
+            aria-label="Sevimlilar"
+          >
+            ♥
+          </button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Shopping Cart Drawer -->
+  <div id="cartDrawer" class="fixed inset-0 z-50 hidden">
+    <div id="cartBackdrop" class="absolute inset-0 bg-ink/55 backdrop-blur-xs"></div>
+    <aside class="drawer-enter absolute right-0 top-0 bottom-0 w-full max-w-md bg-white shadow-2xl flex flex-col">
+      <!-- Drawer Header -->
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+        <div>
+          <h2 class="text-lg font-extrabold text-ink">Savatcha</h2>
+          <p id="cartSubtitle" class="text-xs text-slate-500 font-medium">0 ta mahsulot</p>
+        </div>
+        <button id="cartCloseBtn" type="button" class="w-9 h-9 rounded-xl hover:bg-slate-100 text-slate-600 font-bold flex items-center justify-center" aria-label="Yopish">✕</button>
+      </div>
+
+      <!-- Drawer Items List -->
+      <div id="cartItems" class="flex-1 overflow-y-auto p-5 space-y-3"></div>
+
+      <!-- Drawer Footer Summary -->
+      <div class="p-5 border-t border-slate-200 bg-slate-50 space-y-3">
+        <div class="space-y-1.5 text-sm">
+          <div class="flex items-center justify-between text-slate-600">
+            <span>Mahsulotlar narxi:</span>
+            <span id="cartSubtotal" class="font-semibold text-ink">0 so'm</span>
+          </div>
+          <div class="flex items-center justify-between text-slate-600">
+            <span>Yetkazib berish:</span>
+            <span class="font-semibold text-emerald-600">Bepul</span>
+          </div>
+          <div class="flex items-center justify-between pt-2 border-t border-slate-200">
+            <span class="font-bold text-ink">Jami summa:</span>
+            <span id="cartTotal" class="text-lg font-black text-ink">0 so'm</span>
+          </div>
+        </div>
+        <button
+          id="checkoutBtn"
+          type="button"
+          class="w-full py-3.5 rounded-xl bg-accent hover:bg-blue-600 text-white font-bold text-sm transition shadow-lg shadow-blue-500/20 disabled:opacity-40 disabled:cursor-not-allowed"
+        >
+          Buyurtma berish
+        </button>
+      </div>
+    </aside>
+  </div>
+
+  <!-- Checkout Form & Confirmation Modal -->
+  <div id="checkoutModal" class="fixed inset-0 z-[60] hidden items-center justify-center p-4 bg-ink/65 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-md w-full overflow-hidden border border-slate-200 shadow-2xl">
+      <!-- Form View -->
+      <div id="checkoutFormView" class="p-6 space-y-4">
+        <div class="flex items-center justify-between">
+          <div>
+            <h3 class="text-lg font-extrabold text-ink">Buyurtmani rasmiylashtirish</h3>
+            <p id="checkoutSummaryText" class="text-xs text-slate-500 mt-0.5"></p>
+          </div>
+          <button id="checkoutCloseBtn" type="button" class="w-8 h-8 rounded-xl hover:bg-slate-100 text-slate-500 font-bold">✕</button>
+        </div>
+        <form id="checkoutForm" class="space-y-3">
+          <div>
+            <label for="customerName" class="block text-xs font-semibold text-slate-700 mb-1">Ism va familiyangiz *</label>
+            <input
+              id="customerName"
+              type="text"
+              required
+              placeholder="Masalan: Sardor Karimov"
+              class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:border-accent"
+            />
+          </div>
+          <div>
+            <label for="customerPhone" class="block text-xs font-semibold text-slate-700 mb-1">Telefon raqamingiz *</label>
+            <input
+              id="customerPhone"
+              type="tel"
+              required
+              placeholder="+998 90 123 45 67"
+              class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:border-accent"
+            />
+          </div>
+          <div>
+            <label for="customerAddress" class="block text-xs font-semibold text-slate-700 mb-1">Yetkazib berish manzili *</label>
+            <input
+              id="customerAddress"
+              type="text"
+              required
+              placeholder="Shahar, tuman, ko'cha va uy raqami"
+              class="w-full rounded-xl border border-slate-200 px-3.5 py-2.5 text-sm focus:outline-none focus:border-accent"
+            />
+          </div>
+          <div class="pt-2">
+            <button
+              type="submit"
+              class="w-full py-3.5 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-sm transition"
+            >
+              Buyurtmani tasdiqlash
+            </button>
+          </div>
+        </form>
+      </div>
+
+      <!-- Success View -->
+      <div id="checkoutSuccessView" class="hidden p-8 text-center space-y-4">
+        <div class="w-16 h-16 rounded-2xl bg-emerald-100 text-emerald-600 flex items-center justify-center mx-auto text-3xl font-black">
+          ✓
+        </div>
+        <div>
+          <h3 class="text-xl font-extrabold text-ink">Buyurtmangiz qabul qilindi!</h3>
+          <p id="orderConfirmDetails" class="text-sm text-slate-600 mt-1.5 leading-relaxed"></p>
+        </div>
+        <button
+          id="checkoutDoneBtn"
+          type="button"
+          class="w-full py-3 rounded-xl bg-ink hover:bg-accent text-white font-bold text-sm transition"
+        >
+          Do'konga qaytish
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Wishlist Modal -->
+  <div id="wishlistModal" class="fixed inset-0 z-50 hidden items-center justify-center p-4 bg-ink/60 backdrop-blur-sm">
+    <div class="bg-white rounded-3xl max-w-lg w-full max-h-[82vh] flex flex-col overflow-hidden border border-slate-200 shadow-2xl">
+      <div class="p-5 border-b border-slate-200 flex items-center justify-between">
+        <h3 class="text-lg font-extrabold text-ink">Sevimli mahsulotlar</h3>
+        <button id="wishlistCloseBtn" type="button" class="w-9 h-9 rounded-xl hover:bg-slate-100 text-slate-600 font-bold">✕</button>
+      </div>
+      <div id="wishlistItems" class="p-5 overflow-y-auto space-y-3 flex-1"></div>
+    </div>
+  </div>
+
+  <!-- Toast Notification Container -->
+  <div id="toastContainer" class="fixed bottom-5 right-5 z-[70] flex flex-col gap-2 pointer-events-none"></div>
+
+  <script>
+    // =========================================================================
+    // 1. CATEGORIES & 50 SMART PRODUCTS (REAL 1:1 UNSPLASH PHOTOS)
+    // =========================================================================
+    const FALLBACK_PHOTO = 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80';
+
+    const CATEGORIES = [
+      { id: 'all', label: 'Barchasi (50)' },
+      { id: 'smartfon', label: 'Smartfonlar' },
+      { id: 'watch', label: 'Smart soatlar' },
+      { id: 'noutbuk', label: 'Noutbuklar' },
+      { id: 'kompyuter', label: 'Kompyuterlar' },
+      { id: 'aksessuar', label: 'Aksessuarlar' },
+    ];
+
+    const PHOTOS = {
+      iphone1: 'https://images.unsplash.com/photo-1695048133142-1a20484d2569?auto=format&fit=crop&w=800&q=80',
+      iphone2: 'https://images.unsplash.com/photo-1592750475338-74b7b21085ab?auto=format&fit=crop&w=800&q=80',
+      iphone3: 'https://images.unsplash.com/photo-1511707171634-5f897ff02aa9?auto=format&fit=crop&w=800&q=80',
+      iphone4: 'https://images.unsplash.com/photo-1580910051074-3eb694886505?auto=format&fit=crop&w=800&q=80',
+      android1: 'https://images.unsplash.com/photo-1610945265064-0e34e5519bbf?auto=format&fit=crop&w=800&q=80',
+      android2: 'https://images.unsplash.com/photo-1598327105666-5b89351aff97?auto=format&fit=crop&w=800&q=80',
+      android3: 'https://images.unsplash.com/photo-1565849904461-04a58ad377e0?auto=format&fit=crop&w=800&q=80',
+      watch1: 'https://images.unsplash.com/photo-1546868871-7041f2a55e12?auto=format&fit=crop&w=800&q=80',
+      watch2: 'https://images.unsplash.com/photo-1579586337278-3befd40fd17a?auto=format&fit=crop&w=800&q=80',
+      watch3: 'https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&w=800&q=80',
+      watch4: 'https://images.unsplash.com/photo-1508685096489-7aacd43bd3b1?auto=format&fit=crop&w=800&q=80',
+      macbook1: 'https://images.unsplash.com/photo-1517336714731-489689fd1ca8?auto=format&fit=crop&w=800&q=80',
+      macbook2: 'https://images.unsplash.com/photo-1496181133206-80ce9b88a853?auto=format&fit=crop&w=800&q=80',
+      laptop1: 'https://images.unsplash.com/photo-1588872657578-7efd1f1555ed?auto=format&fit=crop&w=800&q=80',
+      laptop2: 'https://images.unsplash.com/photo-1603302576837-37561b2e2302?auto=format&fit=crop&w=800&q=80',
+      laptop3: 'https://images.unsplash.com/photo-1525547719571-a2d4ac8945e2?auto=format&fit=crop&w=800&q=80',
+      imac: 'https://images.unsplash.com/photo-1527443224154-c4a3942d3acf?auto=format&fit=crop&w=800&q=80',
+      pc1: 'https://images.unsplash.com/photo-1587831990711-23ca6441447b?auto=format&fit=crop&w=800&q=80',
+      pc2: 'https://images.unsplash.com/photo-1593640408182-31c70c8268f5?auto=format&fit=crop&w=800&q=80',
+      airpods: 'https://images.unsplash.com/photo-1600294037681-c80b4cb5b434?auto=format&fit=crop&w=800&q=80',
+      headphones: 'https://images.unsplash.com/photo-1505740420928-5e560c06d30e?auto=format&fit=crop&w=800&q=80',
+      ipad: 'https://images.unsplash.com/photo-1544244015-0df4b3ffc6b0?auto=format&fit=crop&w=800&q=80',
+      vr: 'https://images.unsplash.com/photo-1622979135225-d2ba269cf1ac?auto=format&fit=crop&w=800&q=80',
+      drone: 'https://images.unsplash.com/photo-1508614589041-895b88991e3e?auto=format&fit=crop&w=800&q=80',
+      speaker: 'https://images.unsplash.com/photo-1589003077984-894e133dabab?auto=format&fit=crop&w=800&q=80',
+    };
+
+    const PRODUCTS = [
+      // Smartfonlar (14)
+      { id: 1, name: 'iPhone 17 Pro Max 256GB', cat: 'smartfon', price: 25000000, badge: 'HIT', img: PHOTOS.iphone1, colors: ['Qora Titan', 'Tabiiy Titan', 'Kumush'], storages: ['256GB', '512GB', '1TB'], specs: ['6.9" OLED 120Hz', 'A19 Pro Chip', '48MP Triple Cam', 'Titan Korpus'], desc: 'Yangi avlod flagman smartfoni. Ultra-yupqa titan ramka, sun’iy intellekt kamerasi va kun bo‘yi yetarli batareya.' },
+      { id: 2, name: 'iPhone 17 Pro 256GB', cat: 'smartfon', price: 21900000, badge: 'YANGI', img: PHOTOS.iphone2, colors: ['Qora Titan', 'Moviy', 'Oq'], storages: ['256GB', '512GB', '1TB'], specs: ['6.3" ProMotion', 'A19 Pro Chip', '48MP Pro Cam', 'USB-C 10Gbps'], desc: 'Ixcham korpusda professional kamera va maksimal tezlik.' },
+      { id: 3, name: 'iPhone 17 Air 256GB', cat: 'smartfon', price: 18500000, badge: 'YANGI', img: PHOTOS.iphone3, colors: ['Kumush', 'Qora', 'Osmon rang'], storages: ['256GB', '512GB'], specs: ['6.6" Ultra Slim', 'A19 Chip', '5.5mm Korpus', 'eSIM / 5G'], desc: 'Tarixdagi eng yupqa iPhone — yengillik va nafis dizayn uyg‘unligi.' },
+      { id: 4, name: 'iPhone 16 Pro Max 256GB', cat: 'smartfon', price: 17800000, badge: 'TOP', img: PHOTOS.iphone4, colors: ['Desert Titan', 'Qora', 'Oq'], storages: ['256GB', '512GB', '1TB'], specs: ['6.9" OLED', 'A18 Pro', '5x Telefoto', 'Camera Control'], desc: 'Tekshirilgan flagman, kuchli avtonomlik va ajoyib video imkoniyatlari.' },
+      { id: 5, name: 'Samsung Galaxy S25 Ultra', cat: 'smartfon', price: 19400000, badge: 'TOP', img: PHOTOS.android1, colors: ['Titan Qora', 'Titan Kulrang'], storages: ['256GB', '512GB', '1TB'], specs: ['6.9" AMOLED', 'S-Pen ichki', '200MP Kamera', 'Snapdragon 8 Elite'], desc: 'Galaxy AI, o‘rnatilgan S-Pen va professional zoom kamerasi.' },
+      { id: 6, name: 'Samsung Galaxy S25+', cat: 'smartfon', price: 13800000, badge: '', img: PHOTOS.android2, colors: ['Qora', 'Ko‘k', 'Kumush'], storages: ['256GB', '512GB'], specs: ['6.7" QHD+', '12GB RAM', '4900 mAh', 'IP68'], desc: 'Katta yorqin ekran va silliq 120Hz interfeys.' },
+      { id: 7, name: 'Samsung Galaxy Z Fold 6', cat: 'smartfon', price: 23500000, badge: 'PRO', img: PHOTOS.android3, colors: ['Kumush', 'Qora'], storages: ['256GB', '512GB', '1TB'], specs: ['7.6" Buklama', '12/512GB', 'Multitasking', 'IP48'], desc: 'Smartfon va planshet imkoniyatlarini bitta qurilmada birlashtiradi.' },
+      { id: 8, name: 'Xiaomi 15 Ultra Leica', cat: 'smartfon', price: 15800000, badge: '', img: PHOTOS.android1, colors: ['Qora', 'Oq'], storages: ['512GB', '1TB'], specs: ['Leica Optika', 'Snapdragon Elite', '90W Zaryad', '16/512GB'], desc: 'Leica optikasi bilan jihozlangan kuchli kamera-smartfon.' },
+      { id: 9, name: 'Google Pixel 9 Pro XL', cat: 'smartfon', price: 14900000, badge: '', img: PHOTOS.android2, colors: ['Obsidian', 'Porcelain'], storages: ['256GB', '512GB'], specs: ['6.8" LTPO', 'Tensor G4', 'AI Foto', '7 yil yangilanish'], desc: 'Toza Android tajribasi va eng aniq tungi suratga olish.' },
+      { id: 10, name: 'OnePlus 13 512GB', cat: 'smartfon', price: 12400000, badge: '', img: PHOTOS.android3, colors: ['Qora', 'Yashil'], storages: ['256GB', '512GB'], specs: ['100W SuperVOOC', 'Hasselblad', '6000 mAh', 'IP69'], desc: 'Juda tez quvvatlanuvchi va o‘yinlarda qizimaydigan flagman.' },
+      { id: 11, name: 'Honor Magic 7 Pro', cat: 'smartfon', price: 12900000, badge: '', img: PHOTOS.iphone2, colors: ['Kulrang', 'Qora'], storages: ['512GB'], specs: ['3D Face ID', '100x Zoom', 'Si-C Batareya', 'AI Portal'], desc: 'Kuchli telefoto kamera va ko‘zni himoya qiluvchi ekran.' },
+      { id: 12, name: 'Nothing Phone (3)', cat: 'smartfon', price: 10500000, badge: 'DIZAYN', img: PHOTOS.iphone3, colors: ['Oq', 'Qora'], storages: ['256GB', '512GB'], specs: ['Glyph LED', '120Hz OLED', '12/256GB', '5G'], desc: 'Shaffof orqa panel va aqlli yorug‘lik bildirishnomalari.' },
+      { id: 13, name: 'iPhone 16e 128GB', cat: 'smartfon', price: 9900000, badge: '', img: PHOTOS.iphone4, colors: ['Qora', 'Oq'], storages: ['128GB', '256GB'], specs: ['6.1" OLED', 'A18 Chip', '48MP Fusion', 'Face ID'], desc: 'Apple ekotizimiga kirish uchun qulay va tezkor smartfon.' },
+      { id: 14, name: 'Redmi Note 14 Pro+ 5G', cat: 'smartfon', price: 5400000, badge: 'ARZON', img: PHOTOS.android1, colors: ['Qora', 'Binafsha'], storages: ['256GB', '512GB'], specs: ['120W Zaryad', '200MP', 'IP68', '12/512GB'], desc: 'Narx va imkoniyat bo‘yicha eng ommabop smartfon.' },
+
+      // Smart soatlar (10)
+      { id: 15, name: 'Apple Watch Ultra 2', cat: 'watch', price: 11800000, badge: 'HIT', img: PHOTOS.watch1, colors: ['Tabiiy Titan', 'Qora Titan'], specs: ['49mm Titan', 'GPS Dual', '100m Suv', '72 soat'], desc: 'Ekstremal sport, sayohat va sog‘liq monitoringi uchun mustahkam smart soat.' },
+      { id: 16, name: 'Apple Watch Series 10', cat: 'watch', price: 6600000, badge: 'YANGI', img: PHOTOS.watch2, colors: ['Jet Black', 'Rose Gold', 'Kumush'], specs: ['46mm OLED', 'EKG & SpO2', 'Tez zaryad', '5ATM'], desc: 'Yupqa korpus, yorqin displey va kundalik faollik nazorati.' },
+      { id: 17, name: 'Samsung Galaxy Watch Ultra', cat: 'watch', price: 7900000, badge: '', img: PHOTOS.watch3, colors: ['Titan Kulrang', 'Oq'], specs: ['47mm Titan', 'BioActive', 'LTE', 'Sapphire'], desc: 'Uzoq avtonomlik va batafsil uyqu/puls tahliliga ega soat.' },
+      { id: 18, name: 'Samsung Galaxy Watch 7', cat: 'watch', price: 4200000, badge: '', img: PHOTOS.watch4, colors: ['Yashil', 'Krem'], specs: ['44mm AMOLED', 'Galaxy AI', 'Dual GPS', 'NFC'], desc: 'Zamonaviy dizayn va sport rejimlari bilan boyitilgan soat.' },
+      { id: 19, name: 'Garmin Fenix 8 Solar', cat: 'watch', price: 14500000, badge: 'PRO', img: PHOTOS.watch1, colors: ['Qora', 'Titan'], specs: ['Quyosh zaryadi', 'Topografiya', 'Fonar', 'Titan'], desc: 'Alpinistlar va marafonchilar uchun professional GPS soat.' },
+      { id: 20, name: 'Huawei Watch GT 5 Pro', cat: 'watch', price: 4600000, badge: '', img: PHOTOS.watch3, colors: ['Qora', 'Kumush'], specs: ['14 kun batareya', 'Keramika', 'Golf & Run', 'AOD'], desc: 'Ikki haftagacha quvvat talab qilmaydigan klassik-sport smart soat.' },
+      { id: 21, name: 'Xiaomi Watch 2 Pro', cat: 'watch', price: 2900000, badge: '', img: PHOTOS.watch4, colors: ['Qora', 'Kumush'], specs: ['WearOS', 'Snapdragon W5+', 'AMOLED', 'LTE'], desc: 'Kuchli protsessor va Google ilovalari qo‘llab-quvvatlovi.' },
+      { id: 22, name: 'Amazfit T-Rex 3', cat: 'watch', price: 3800000, badge: '', img: PHOTOS.watch1, colors: ['Oniks Qora', 'Lava'], specs: ['Harbiy standart', '27 kun', 'Dual GPS', '10ATM'], desc: 'Har qanday ob-havoga chidamli sayohat va sport soati.' },
+      { id: 23, name: 'Google Pixel Watch 3', cat: 'watch', price: 5200000, badge: '', img: PHOTOS.watch2, colors: ['Matte Black', 'Polished Silver'], specs: ['Fitbit AI', 'Dumaloq OLED', 'NFC', 'WearOS'], desc: 'Silliq shisha dizayn va aqlli sog‘liq tavsiyalari.' },
+      { id: 24, name: 'Xiaomi Smart Band 9 Pro', cat: 'watch', price: 950000, badge: 'ARZON', img: PHOTOS.watch4, colors: ['Qora', 'Kumush', 'Pushti'], specs: ['1.74" AMOLED', '21 kun', '50m', 'Yengil'], desc: 'Kundalik qadam, yurak urishi va uyqu uchun ixcham bilaguzuk.' },
+
+      // Noutbuklar (12)
+      { id: 25, name: 'MacBook Pro 16" M4 Max', cat: 'noutbuk', price: 46500000, badge: 'PRO', img: PHOTOS.macbook1, colors: ['Space Black', 'Silver'], storages: ['1TB SSD', '2TB SSD'], specs: ['16.2" XDR', '48GB RAM', '1TB SSD', '22 soat'], desc: '3D render, video montaj va AI ishlar uchun mislsiz unumdorlik.' },
+      { id: 26, name: 'MacBook Pro 14" M4', cat: 'noutbuk', price: 26900000, badge: 'HIT', img: PHOTOS.macbook2, colors: ['Space Black', 'Silver'], storages: ['512GB SSD', '1TB SSD'], specs: ['14.2" XDR', '24GB RAM', '1TB SSD', 'M4 Chip'], desc: 'Professional dasturlash va dizayn uchun eng muvozanatli MacBook.' },
+      { id: 27, name: 'MacBook Air 15" M3', cat: 'noutbuk', price: 19800000, badge: 'TOP', img: PHOTOS.macbook1, colors: ['Midnight', 'Starlight', 'Silver'], storages: ['256GB SSD', '512GB SSD'], specs: ['15.3" Liquid', '16GB RAM', '512GB SSD', '1.5 kg'], desc: 'Shovqinsiz, yupqa va uzoq ishlovchi universal noutbuk.' },
+      { id: 28, name: 'ASUS ROG Zephyrus G16', cat: 'noutbuk', price: 32800000, badge: 'GAMING', img: PHOTOS.laptop2, colors: ['Eclipse Gray', 'Platinum White'], storages: ['1TB SSD', '2TB SSD'], specs: ['240Hz OLED', 'RTX 4080', '32GB RAM', '1TB SSD'], desc: 'Metall korpusda kuchli o‘yin va ijodiy noutbuk.' },
+      { id: 29, name: 'Dell XPS 15 OLED', cat: 'noutbuk', price: 25400000, badge: '', img: PHOTOS.laptop1, colors: ['Platinum Silver', 'Graphite'], storages: ['512GB SSD', '1TB SSD'], specs: ['15.6" 3.5K', 'RTX 4060', '32GB RAM', '1TB SSD'], desc: 'Chegarasiz displey va CNC alyuminiy korpus.' },
+      { id: 30, name: 'Lenovo ThinkPad X1 Carbon', cat: 'noutbuk', price: 26400000, badge: 'BIZNES', img: PHOTOS.laptop3, colors: ['Deep Black'], storages: ['512GB SSD', '1TB SSD'], specs: ['Carbon Fiber', 'Core Ultra 7', '32GB RAM', '1.09 kg'], desc: 'Korporativ darajadagi ishonchlilik va eng qulay klaviatura.' },
+      { id: 31, name: 'HP Spectre x360 14', cat: 'noutbuk', price: 20800000, badge: '', img: PHOTOS.laptop1, colors: ['Nightfall Black', 'Slate Blue'], storages: ['512GB SSD', '1TB SSD'], specs: ['2-in-1 Touch', 'Stylus', 'OLED', 'Thunderbolt 4'], desc: 'Planshetga aylanuvchi premium transformer noutbuk.' },
+      { id: 32, name: 'Acer Predator Helios 16', cat: 'noutbuk', price: 21500000, badge: '', img: PHOTOS.laptop2, colors: ['Abyssal Black'], storages: ['1TB SSD'], specs: ['240Hz IPS', 'RTX 4070', '16GB RAM', '1TB SSD'], desc: 'Kiber-sport va zamonaviy o‘yinlar uchun kuchli sovutish tizimi.' },
+      { id: 33, name: 'MSI Raider GE78 HX', cat: 'noutbuk', price: 38900000, badge: 'GAMING', img: PHOTOS.laptop2, colors: ['Core Black'], storages: ['2TB SSD'], specs: ['17" QHD+', 'RTX 4090', '64GB RAM', '2TB SSD'], desc: 'Maksimal FPS va RGB dizaynga ega o‘yin stansiyasi.' },
+      { id: 34, name: 'Lenovo Legion Pro 7i', cat: 'noutbuk', price: 29700000, badge: '', img: PHOTOS.laptop3, colors: ['Onyx Grey'], storages: ['1TB SSD'], specs: ['16" 240Hz', 'RTX 4080', '32GB RAM', '1TB SSD'], desc: 'Issiqlikni samarali chiqaruvchi va uzoq yuklamaga chidamli noutbuk.' },
+      { id: 35, name: 'Huawei MateBook X Pro', cat: 'noutbuk', price: 22900000, badge: '', img: PHOTOS.macbook2, colors: ['Morandi Blue', 'Black'], storages: ['1TB SSD'], specs: ['14.2" OLED', '980g', 'Core Ultra 9', 'SuperTurbo'], desc: '1 kg dan yengil flagman ultrabuk.' },
+      { id: 36, name: 'Lenovo IdeaPad Slim 5', cat: 'noutbuk', price: 8900000, badge: 'ARZON', img: PHOTOS.laptop1, colors: ['Cloud Grey'], storages: ['512GB SSD'], specs: ['15.6" FHD', 'Ryzen 7', '16GB RAM', '512GB SSD'], desc: 'Ofis, o‘qish va kundalik vazifalar uchun tejamkor tanlov.' },
+
+      // Kompyuterlar (6)
+      { id: 37, name: 'Apple iMac 24" M4', cat: 'kompyuter', price: 24500000, badge: 'HIT', img: PHOTOS.imac, colors: ['Kumush', 'Ko‘k', 'Yashil'], storages: ['256GB SSD', '512GB SSD'], specs: ['4.5K Retina', '16GB RAM', '512GB SSD', 'Magic Set'], desc: 'Barchasi bittada zamonaviy monoblok — stolingizda tartib va tezlik.' },
+      { id: 38, name: 'Mac Studio M2 Ultra', cat: 'kompyuter', price: 49500000, badge: 'PRO', img: PHOTOS.pc1, colors: ['Silver'], storages: ['1TB SSD', '2TB SSD'], specs: ['64GB RAM', '1TB SSD', '24-Core CPU', '60-Core GPU'], desc: 'Studiyalar va murakkab hisob-kitoblar uchun ixcham ish stansiyasi.' },
+      { id: 39, name: 'Mac mini M4 Pro', cat: 'kompyuter', price: 17400000, badge: 'YANGI', img: PHOTOS.pc1, colors: ['Silver'], storages: ['512GB SSD', '1TB SSD'], specs: ['12.7×12.7 sm', '24GB RAM', '512GB SSD', '3x TB5'], desc: 'Kaftdek sig‘adigan, ammo nihoyatda kuchli stol kompyuteri.' },
+      { id: 40, name: 'Gaming PC RTX 4090', cat: 'kompyuter', price: 44000000, badge: 'GAMING', img: PHOTOS.pc2, colors: ['Qora RGB', 'Oq RGB'], storages: ['2TB NVMe'], specs: ['RTX 4090 24GB', 'Core i9', '64GB DDR5', '2TB NVMe'], desc: '4K ultra grafikada o‘yinlar va AI modellar uchun yig‘ilgan tizim bloki.' },
+      { id: 41, name: 'Gaming PC RTX 4080 Super', cat: 'kompyuter', price: 32500000, badge: '', img: PHOTOS.pc2, colors: ['Qora RGB'], storages: ['1TB NVMe'], specs: ['RTX 4080S 16GB', 'Ryzen 9', '32GB DDR5', '1TB NVMe'], desc: 'Striming, montaj va barcha AAA o‘yinlar uchun kuchli PK.' },
+      { id: 42, name: 'Lenovo IdeaCentre AIO 27"', cat: 'kompyuter', price: 13800000, badge: 'ARZON', img: PHOTOS.imac, colors: ['Luna Grey'], storages: ['512GB SSD'], specs: ['27" QHD', 'Core i7', '16GB RAM', '512GB SSD'], desc: 'Uy va ofis uchun keng ekranli zamonaviy monoblok.' },
+
+      // Aksessuarlar / Audio / Smart Home (8)
+      { id: 43, name: 'AirPods Pro 2 USB-C', cat: 'aksessuar', price: 3400000, badge: 'HIT', img: PHOTOS.airpods, colors: ['Oq'], specs: ['2x ANC Shovqin', 'Adaptive Audio', 'MagSafe Case', 'IP54'], desc: 'Adaptiv shovqin bostirish va tiniq ovozga ega simsiz quloqchin.' },
+      { id: 44, name: 'AirPods Max USB-C', cat: 'aksessuar', price: 7900000, badge: '', img: PHOTOS.headphones, colors: ['Midnight', 'Starlight', 'Blue'], specs: ['Hi-Fi Lossless', 'Spatial Audio', 'Alyuminiy', '20 soat'], desc: 'Studiya darajasidagi simsiz qoplama quloqchin.' },
+      { id: 45, name: 'Sony WH-1000XM5', cat: 'aksessuar', price: 4800000, badge: '', img: PHOTOS.headphones, colors: ['Qora', 'Kumush'], specs: ['LDAC Hi-Res', '30 soat', 'Tez zaryad', 'Multipoint'], desc: 'Parvoz va ofis uchun eng kuchli shovqin filtri.' },
+      { id: 46, name: 'iPad Pro 13" M4 OLED', cat: 'aksessuar', price: 19500000, badge: 'TOP', img: PHOTOS.ipad, colors: ['Space Black', 'Silver'], storages: ['256GB', '512GB'], specs: ['Ultra Retina XDR', '5.1 mm', '256GB', 'Pencil Pro'], desc: 'Eng yupqa OLED planshet — dizaynerlar va ijodkorlar uchun.' },
+      { id: 47, name: 'Apple Vision Pro', cat: 'aksessuar', price: 45000000, badge: 'PRO', img: PHOTOS.vr, colors: ['Kumush / Oq'], storages: ['256GB', '512GB'], specs: ['Micro-OLED 4K', 'M2 + R1 Chip', 'Spatial OS', '256GB'], desc: 'Fazoviy hisoblash va kelajak interfeysi bitta qurilmada.' },
+      { id: 48, name: 'DJI Mini 4 Pro Fly More', cat: 'aksessuar', price: 13200000, badge: '', img: PHOTOS.drone, colors: ['Kulrang'], specs: ['4K/60 HDR', '249g Yengil', '360° Sensor', '3x Batareya'], desc: 'Professional video olish uchun ixcham va aqlli dron.' },
+      { id: 49, name: 'Apple HomePod 2', cat: 'aksessuar', price: 4600000, badge: '', img: PHOTOS.speaker, colors: ['Midnight', 'White'], specs: ['360° Ovoz', 'Siri AI', 'Matter Hub', 'Temp Sensor'], desc: 'Xonani to‘ldiruvchi ovoz va aqlli uy markazi.' },
+      { id: 50, name: 'Marshall Smart Speaker', cat: 'aksessuar', price: 5100000, badge: 'DIZAYN', img: PHOTOS.speaker, colors: ['Qora', 'Krem'], specs: ['Bluetooth 5.3', 'Bass Control', 'Retro Dizayn', 'Wi-Fi'], desc: 'Klassik ko‘rinish va chuqur basga ega aqlli kolonka.' },
+    ];
+
+    // =========================================================================
+    // 2. SAFE STORAGE & HELPERS
+    // =========================================================================
+    function safeLoadJSON(key, fallback) {
+      try {
+        const raw = localStorage.getItem(key);
+        if (!raw) return fallback;
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : fallback;
+      } catch (err) {
+        return fallback;
+      }
+    }
+
+    function safeSaveJSON(key, value) {
+      try {
+        localStorage.setItem(key, JSON.stringify(value));
+      } catch (err) {
+        // Ignore storage quota or sandbox errors gracefully
+      }
+    }
+
+    const state = {
+      category: 'all',
+      search: '',
+      sort: 'featured',
+      cart: safeLoadJSON('smartstore_cart_v2', []),
+      wishlist: safeLoadJSON('smartstore_wishlist_v2', []),
+      activeModalId: null,
+      selectedColor: null,
+      selectedStorage: null,
+    };
+
+    const formatSom = (num) => new Intl.NumberFormat('uz-UZ').format(Number(num) || 0) + " so'm";
+
+    function createProductPhoto(product, extraClass = '') {
+      return `
+        <img
+          src="${product.img}"
+          alt="${product.name}"
+          loading="lazy"
+          onerror="this.onerror=null;this.src='${FALLBACK_PHOTO}';"
+          class="w-full h-full object-cover aspect-square ${extraClass}"
+        />
+      `;
+    }
+
+    function showToast(message, type = 'success') {
+      const container = document.getElementById('toastContainer');
+      if (!container) return;
+      const toast = document.createElement('div');
+      const bg = type === 'success' ? 'bg-ink text-white border-slate-700' : 'bg-rose-600 text-white border-rose-500';
+      toast.className = `toast-enter pointer-events-auto flex items-center gap-2.5 px-4 py-3 rounded-2xl border shadow-xl text-xs sm:text-sm font-semibold ${bg}`;
+      toast.innerHTML = `<span class="text-emerald-400 font-black">✓</span><span>${message}</span>`;
+      container.appendChild(toast);
+      setTimeout(() => {
+        toast.style.opacity = '0';
+        toast.style.transition = 'opacity 0.2s ease';
+        setTimeout(() => toast.remove(), 220);
+      }, 2400);
+    }
+
+    // =========================================================================
+    // 3. CART LOGIC (100% RELIABLE, SUPPORTS VARIANTS & QUANTITIES)
+    // =========================================================================
+    function makeCartKey(id, color, storage) {
+      return `${id}__${color || ''}__${storage || ''}`;
+    }
+
+    function addToCart(id, options = {}) {
+      const prod = PRODUCTS.find((p) => p.id === id);
+      if (!prod) return;
+
+      const color = options.color || (prod.colors && prod.colors[0]) || '';
+      const storage = options.storage || (prod.storages && prod.storages[0]) || '';
+      const key = makeCartKey(id, color, storage);
+
+      const existing = state.cart.find((item) => item.key === key);
+      if (existing) {
+        existing.qty += 1;
+      } else {
+        state.cart.push({ key, id, color, storage, qty: 1 });
+      }
+
+      safeSaveJSON('smartstore_cart_v2', state.cart);
+      updateBadges();
+      renderCart();
+      showToast(`${prod.name} savatga qo'shildi!`);
+    }
+
+    function changeQty(key, delta) {
+      const idx = state.cart.findIndex((i) => i.key === key);
+      if (idx === -1) return;
+      state.cart[idx].qty += delta;
+      if (state.cart[idx].qty <= 0) {
+        state.cart.splice(idx, 1);
+      }
+      safeSaveJSON('smartstore_cart_v2', state.cart);
+      updateBadges();
+      renderCart();
+    }
+
+    function removeFromCart(key) {
+      state.cart = state.cart.filter((i) => i.key !== key);
+      safeSaveJSON('smartstore_cart_v2', state.cart);
+      updateBadges();
+      renderCart();
+      showToast("Mahsulot savatchadan o'chirildi");
+    }
+
+    function getCartTotal() {
+      return state.cart.reduce((sum, item) => {
+        const p = PRODUCTS.find((x) => x.id === item.id);
+        return sum + (p ? p.price * item.qty : 0);
+      }, 0);
+    }
+
+    function renderCart() {
+      const container = document.getElementById('cartItems');
+      const subtotalEl = document.getElementById('cartSubtotal');
+      const totalEl = document.getElementById('cartTotal');
+      const subEl = document.getElementById('cartSubtitle');
+      const checkoutBtn = document.getElementById('checkoutBtn');
+
+      if (!container || !subtotalEl || !totalEl || !subEl || !checkoutBtn) return;
+
+      const validItems = state.cart.filter((item) => PRODUCTS.some((p) => p.id === item.id));
+      if (validItems.length !== state.cart.length) {
+        state.cart = validItems;
+        safeSaveJSON('smartstore_cart_v2', state.cart);
+      }
+
+      const totalQty = state.cart.reduce((s, i) => s + i.qty, 0);
+      subEl.textContent = `${totalQty} ta mahsulot`;
+
+      if (state.cart.length === 0) {
+        container.innerHTML = `
+          <div class="text-center py-16 space-y-3">
+            <div class="w-16 h-16 rounded-2xl bg-slate-100 text-slate-400 flex items-center justify-center mx-auto text-2xl">
+              🛒
+            </div>
+            <div class="font-bold text-ink text-sm">Savatchangiz bo'sh</div>
+            <p class="text-xs text-slate-500">Yoqqan smart mahsulotlarni savatga qo'shing.</p>
+          </div>
+        `;
+        subtotalEl.textContent = "0 so'm";
+        totalEl.textContent = "0 so'm";
+        checkoutBtn.disabled = true;
+        return;
+      }
+
+      checkoutBtn.disabled = false;
+      const totalPrice = getCartTotal();
+
+      container.innerHTML = state.cart.map((item) => {
+        const p = PRODUCTS.find((x) => x.id === item.id);
+        const variantParts = [item.color, item.storage].filter(Boolean).join(' • ');
+        const safeKey = item.key.replace(/'/g, "\\'");
+        return `
+          <div class="flex items-start gap-3 p-3 rounded-2xl border border-slate-200 bg-white shadow-xs">
+            <div class="w-20 h-20 rounded-xl bg-slate-100 overflow-hidden shrink-0">
+              ${createProductPhoto(p)}
+            </div>
+            <div class="flex-1 min-w-0">
+              <div class="flex items-start justify-between gap-2">
+                <div class="font-bold text-sm text-ink leading-snug line-clamp-2">${p.name}</div>
+                <button
+                  type="button"
+                  data-remove-key="${item.key}"
+                  class="cart-remove-btn text-slate-400 hover:text-rose-500 text-xs font-bold px-1.5 py-0.5 rounded-lg hover:bg-rose-50 transition shrink-0"
+                  title="O'chirish"
+                >
+                  ✕
+                </button>
+              </div>
+              ${variantParts ? `<div class="text-[11px] font-medium text-slate-500 mt-0.5">${variantParts}</div>` : ''}
+              <div class="text-xs font-extrabold text-accent mt-1">${formatSom(p.price * item.qty)}</div>
+              <div class="flex items-center gap-2 mt-2">
+                <button
+                  type="button"
+                  data-qty-key="${item.key}"
+                  data-qty-delta="-1"
+                  class="cart-qty-btn w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-sm flex items-center justify-center transition"
+                  aria-label="Kamaytirish"
+                >−</button>
+                <span class="text-xs font-extrabold min-w-[20px] text-center">${item.qty}</span>
+                <button
+                  type="button"
+                  data-qty-key="${item.key}"
+                  data-qty-delta="1"
+                  class="cart-qty-btn w-7 h-7 rounded-lg bg-slate-100 hover:bg-slate-200 font-bold text-sm flex items-center justify-center transition"
+                  aria-label="Ko'paytirish"
+                >+</button>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      subtotalEl.textContent = formatSom(totalPrice);
+      totalEl.textContent = formatSom(totalPrice);
+
+      // Attach reliable delegated listeners
+      container.querySelectorAll('.cart-qty-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          changeQty(btn.dataset.qtyKey, Number(btn.dataset.qtyDelta));
+        });
+      });
+      container.querySelectorAll('.cart-remove-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          removeFromCart(btn.dataset.removeKey);
+        });
+      });
+    }
+
+    function updateBadges() {
+      const cartQty = state.cart.reduce((sum, item) => sum + item.qty, 0);
+      const cartCountEl = document.getElementById('cartCount');
+      const wishCountEl = document.getElementById('wishlistCount');
+      if (cartCountEl) cartCountEl.textContent = cartQty;
+      if (wishCountEl) wishCountEl.textContent = state.wishlist.length;
+    }
+
+    // =========================================================================
+    // 4. CATALOG RENDERING
+    // =========================================================================
+    function renderCategoryTabs() {
+      const container = document.getElementById('categoryTabs');
+      if (!container) return;
+      container.innerHTML = CATEGORIES.map((cat) => {
+        const active = state.category === cat.id;
+        return `
+          <button
+            type="button"
+            data-cat="${cat.id}"
+            class="cat-tab px-4 py-2 rounded-xl text-xs sm:text-sm font-semibold whitespace-nowrap transition ${
+              active
+                ? 'bg-ink text-white shadow-sm'
+                : 'bg-white text-slate-600 hover:text-ink border border-slate-200/80'
+            }"
+          >
+            ${cat.label}
+          </button>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.cat-tab').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.category = btn.dataset.cat;
+          renderCategoryTabs();
+          renderProducts();
+        });
+      });
+    }
+
+    function getFilteredProducts() {
+      const q = state.search.trim().toLowerCase();
+      let list = PRODUCTS.filter((p) => {
+        const matchCat = state.category === 'all' || p.cat === state.category;
+        const matchQuery =
+          !q ||
+          p.name.toLowerCase().includes(q) ||
+          p.desc.toLowerCase().includes(q) ||
+          p.specs.some((s) => s.toLowerCase().includes(q));
+        return matchCat && matchQuery;
+      });
+
+      if (state.sort === 'price-asc') list.sort((a, b) => a.price - b.price);
+      else if (state.sort === 'price-desc') list.sort((a, b) => b.price - a.price);
+      else if (state.sort === 'name-asc') list.sort((a, b) => a.name.localeCompare(b.name));
+      return list;
+    }
+
+    function renderProducts() {
+      const grid = document.getElementById('productsGrid');
+      const empty = document.getElementById('emptyState');
+      const countEl = document.getElementById('resultsCount');
+      if (!grid || !empty || !countEl) return;
+
+      const list = getFilteredProducts();
+      countEl.textContent = `${list.length} ta mahsulot`;
+
+      if (!list.length) {
+        grid.innerHTML = '';
+        empty.classList.remove('hidden');
+        return;
+      }
+      empty.classList.add('hidden');
+
+      grid.innerHTML = list.map((p) => {
+        const isWished = state.wishlist.includes(p.id);
+        const catLabel = CATEGORIES.find((c) => c.id === p.cat)?.label || '';
+        return `
+          <article class="product-card bg-white rounded-3xl border border-slate-200/80 overflow-hidden flex flex-col">
+            <!-- 1:1 Real Photo -->
+            <div class="relative aspect-square bg-slate-100 overflow-hidden cursor-pointer qv-trigger" data-id="${p.id}">
+              <div class="product-visual w-full h-full">
+                ${createProductPhoto(p)}
+              </div>
+              ${p.badge ? `<span class="absolute top-3.5 left-3.5 px-2.5 py-1 rounded-lg bg-ink/90 backdrop-blur-sm text-white text-[11px] font-bold tracking-wide shadow-sm">${p.badge}</span>` : ''}
+              <button
+                type="button"
+                data-wish-id="${p.id}"
+                class="wish-trigger absolute top-3.5 right-3.5 w-9 h-9 rounded-xl bg-white/95 hover:bg-white border border-slate-200/80 flex items-center justify-center shadow-sm transition ${isWished ? 'text-rose-500' : 'text-slate-400 hover:text-rose-500'}"
+                aria-label="Sevimlilarga qo'shish"
+              >
+                <svg class="w-4 h-4 pointer-events-none" fill="${isWished ? 'currentColor' : 'none'}" stroke="currentColor" stroke-width="2" viewBox="0 0 24 24">
+                  <path stroke-linecap="round" stroke-linejoin="round" d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                </svg>
+              </button>
+            </div>
+
+            <!-- Card Body -->
+            <div class="p-4 flex-1 flex flex-col justify-between gap-3">
+              <div>
+                <div class="text-[11px] font-semibold uppercase tracking-wider text-slate-400">${catLabel}</div>
+                <h3 class="qv-trigger font-bold text-sm sm:text-[15px] text-ink leading-snug mt-0.5 cursor-pointer hover:text-accent transition" data-id="${p.id}">${p.name}</h3>
+                <div class="text-xs text-slate-500 mt-1 line-clamp-1">${p.specs.slice(0, 2).join(' • ')}</div>
+              </div>
+              <div class="flex items-center justify-between gap-2 pt-2.5 border-t border-slate-100">
+                <div class="font-extrabold text-sm sm:text-[15px] text-ink">${formatSom(p.price)}</div>
+                <button
+                  type="button"
+                  data-add-id="${p.id}"
+                  class="add-cart-trigger px-3 py-2 rounded-xl bg-ink hover:bg-accent text-white text-xs font-bold transition shrink-0"
+                >
+                  Savatga
+                </button>
+              </div>
+            </div>
+          </article>
+        `;
+      }).join('');
+
+      // Bind card events cleanly
+      grid.querySelectorAll('.qv-trigger').forEach((el) => {
+        el.addEventListener('click', () => openQuickView(Number(el.dataset.id)));
+      });
+      grid.querySelectorAll('.wish-trigger').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          toggleWishlist(Number(btn.dataset.wishId));
+        });
+      });
+      grid.querySelectorAll('.add-cart-trigger').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          addToCart(Number(btn.dataset.addId));
+        });
+      });
+    }
+
+    // =========================================================================
+    // 5. WISHLIST
+    // =========================================================================
+    function toggleWishlist(id) {
+      if (state.wishlist.includes(id)) {
+        state.wishlist = state.wishlist.filter((x) => x !== id);
+        showToast("Sevimlilardan olib tashlandi");
+      } else {
+        state.wishlist.push(id);
+        showToast("Sevimlilarga qo'shildi!");
+      }
+      safeSaveJSON('smartstore_wishlist_v2', state.wishlist);
+      updateBadges();
+      renderProducts();
+      renderWishlist();
+      if (state.activeModalId === id) syncQuickViewWishlist(id);
+    }
+
+    function renderWishlist() {
+      const container = document.getElementById('wishlistItems');
+      if (!container) return;
+      if (!state.wishlist.length) {
+        container.innerHTML = `<div class="text-center py-10 text-sm text-slate-400">Sevimli mahsulotlar hozircha yo‘q.</div>`;
+        return;
+      }
+      container.innerHTML = state.wishlist.map((id) => {
+        const p = PRODUCTS.find((x) => x.id === id);
+        if (!p) return '';
+        return `
+          <div class="flex items-center gap-3 p-3 rounded-2xl border border-slate-200 bg-white">
+            <div class="w-16 h-16 rounded-xl bg-slate-100 overflow-hidden shrink-0">${createProductPhoto(p)}</div>
+            <div class="flex-1 min-w-0">
+              <div class="text-sm font-bold text-ink truncate">${p.name}</div>
+              <div class="text-xs font-semibold text-slate-500">${formatSom(p.price)}</div>
+            </div>
+            <button type="button" data-wadd="${p.id}" class="wish-add-btn px-3 py-1.5 rounded-xl bg-ink hover:bg-accent text-white text-xs font-bold transition">Savatga</button>
+            <button type="button" data-wrem="${p.id}" class="wish-rem-btn px-2.5 py-1.5 rounded-xl border border-slate-200 text-xs text-rose-500 font-bold hover:bg-rose-50">✕</button>
+          </div>
+        `;
+      }).join('');
+
+      container.querySelectorAll('.wish-add-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          addToCart(Number(btn.dataset.wadd));
+          closeWishlist();
+        });
+      });
+      container.querySelectorAll('.wish-rem-btn').forEach((btn) => {
+        btn.addEventListener('click', () => toggleWishlist(Number(btn.dataset.wrem)));
+      });
+    }
+
+    // =========================================================================
+    // 6. QUICK VIEW MODAL WITH COLOR / STORAGE SELECTION
+    // =========================================================================
+    function renderQuickViewOptions(p) {
+      const optionsEl = document.getElementById('qvOptions');
+      if (!optionsEl) return;
+      let html = '';
+
+      if (p.colors && p.colors.length) {
+        html += `
+          <div>
+            <div class="text-[11px] font-semibold text-slate-500 mb-1.5">Rang: <span class="text-ink">${state.selectedColor}</span></div>
+            <div class="flex flex-wrap gap-1.5">
+              ${p.colors.map((c) => `
+                <button type="button" data-color="${c}" class="qv-color-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition ${
+                  state.selectedColor === c ? 'bg-ink text-white border-ink' : 'bg-white text-slate-600 border-slate-200 hover:border-ink'
+                }">${c}</button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      if (p.storages && p.storages.length) {
+        html += `
+          <div>
+            <div class="text-[11px] font-semibold text-slate-500 mb-1.5">Xotira: <span class="text-ink">${state.selectedStorage}</span></div>
+            <div class="flex flex-wrap gap-1.5">
+              ${p.storages.map((s) => `
+                <button type="button" data-storage="${s}" class="qv-storage-btn px-2.5 py-1.5 rounded-lg text-xs font-semibold border transition ${
+                  state.selectedStorage === s ? 'bg-accent text-white border-accent' : 'bg-white text-slate-600 border-slate-200 hover:border-accent'
+                }">${s}</button>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      }
+
+      optionsEl.innerHTML = html;
+
+      optionsEl.querySelectorAll('.qv-color-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedColor = btn.dataset.color;
+          renderQuickViewOptions(p);
+        });
+      });
+      optionsEl.querySelectorAll('.qv-storage-btn').forEach((btn) => {
+        btn.addEventListener('click', () => {
+          state.selectedStorage = btn.dataset.storage;
+          renderQuickViewOptions(p);
+        });
+      });
+    }
+
+    function openQuickView(id) {
+      const p = PRODUCTS.find((x) => x.id === id);
+      if (!p) return;
+      state.activeModalId = id;
+      state.selectedColor = (p.colors && p.colors[0]) || '';
+      state.selectedStorage = (p.storages && p.storages[0]) || '';
+
+      document.getElementById('qvArt').innerHTML = createProductPhoto(p);
+      document.getElementById('qvBadge').textContent = p.badge || 'SMART';
+      document.getElementById('qvCategory').textContent = CATEGORIES.find((c) => c.id === p.cat)?.label || '';
+      document.getElementById('qvTitle').textContent = p.name;
+      document.getElementById('qvPrice').textContent = formatSom(p.price);
+      document.getElementById('qvDesc').textContent = p.desc;
+
+      renderQuickViewOptions(p);
+
+      document.getElementById('qvSpecs').innerHTML = p.specs
+        .map((s) => `<div class="px-2.5 py-1.5 rounded-lg bg-slate-100 text-slate-700 font-medium">${s}</div>`)
+        .join('');
+
+      syncQuickViewWishlist(id);
+
+      const modal = document.getElementById('quickViewModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function syncQuickViewWishlist(id) {
+      const btn = document.getElementById('qvWishlistBtn');
+      if (!btn) return;
+      const active = state.wishlist.includes(id);
+      btn.className = `px-4 py-3 rounded-xl border text-base font-bold transition ${
+        active ? 'border-rose-200 bg-rose-50 text-rose-500' : 'border-slate-200 hover:bg-slate-50 text-slate-500'
+      }`;
+    }
+
+    function closeQuickView() {
+      state.activeModalId = null;
+      const modal = document.getElementById('quickViewModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 7. DRAWERS & CHECKOUT MODAL
+    // =========================================================================
+    function openCart() {
+      renderCart();
+      document.getElementById('cartDrawer')?.classList.remove('hidden');
+    }
+
+    function closeCart() {
+      document.getElementById('cartDrawer')?.classList.add('hidden');
+    }
+
+    function openWishlist() {
+      renderWishlist();
+      const modal = document.getElementById('wishlistModal');
+      if (!modal) return;
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+    }
+
+    function closeWishlist() {
+      const modal = document.getElementById('wishlistModal');
+      if (!modal) return;
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    function openCheckoutModal() {
+      if (!state.cart.length) return;
+      const totalQty = state.cart.reduce((s, i) => s + i.qty, 0);
+      const totalSum = getCartTotal();
+      document.getElementById('checkoutSummaryText').textContent = `${totalQty} ta mahsulot • Jami: ${formatSom(totalSum)}`;
+      document.getElementById('checkoutFormView').classList.remove('hidden');
+      document.getElementById('checkoutSuccessView').classList.add('hidden');
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.remove('hidden');
+      modal.classList.add('flex');
+      closeCart();
+    }
+
+    function closeCheckoutModal() {
+      const modal = document.getElementById('checkoutModal');
+      modal.classList.add('hidden');
+      modal.classList.remove('flex');
+    }
+
+    // =========================================================================
+    // 8. SAFE DOM INITIALIZATION
+    // =========================================================================
+    document.addEventListener('DOMContentLoaded', () => {
+      // Hero featured iPhone 17
+      const heroArt = document.getElementById('heroIphoneArt');
+      if (heroArt) {
+        heroArt.innerHTML = createProductPhoto(PRODUCTS[0]);
+        heroArt.addEventListener('click', () => openQuickView(1));
+      }
+      document.getElementById('heroBuyIphone17')?.addEventListener('click', () => {
+        addToCart(1);
+        openCart();
+      });
+      document.getElementById('heroQuickView')?.addEventListener('click', () => openQuickView(1));
+
+      // Initial renders
+      renderCategoryTabs();
+      renderProducts();
+      updateBadges();
+      renderCart();
+
+      // Search sync
+      const syncSearch = (val) => {
+        state.search = val;
+        const d = document.getElementById('searchInputDesktop');
+        const m = document.getElementById('searchInputMobile');
+        if (d && d.value !== val) d.value = val;
+        if (m && m.value !== val) m.value = val;
+        renderProducts();
+      };
+      document.getElementById('searchInputDesktop')?.addEventListener('input', (e) => syncSearch(e.target.value));
+      document.getElementById('searchInputMobile')?.addEventListener('input', (e) => syncSearch(e.target.value));
+
+      // Sort & Reset
+      document.getElementById('sortSelect')?.addEventListener('change', (e) => {
+        state.sort = e.target.value;
+        renderProducts();
+      });
+      document.getElementById('resetFiltersBtn')?.addEventListener('click', () => {
+        state.category = 'all';
+        state.search = '';
+        state.sort = 'featured';
+        const d = document.getElementById('searchInputDesktop');
+        const m = document.getElementById('searchInputMobile');
+        const s = document.getElementById('sortSelect');
+        if (d) d.value = '';
+        if (m) m.value = '';
+        if (s) s.value = 'featured';
+        renderCategoryTabs();
+        renderProducts();
+      });
+
+      // Cart controls
+      document.getElementById('cartToggleBtn')?.addEventListener('click', openCart);
+      document.getElementById('cartCloseBtn')?.addEventListener('click', closeCart);
+      document.getElementById('cartBackdrop')?.addEventListener('click', closeCart);
+      document.getElementById('checkoutBtn')?.addEventListener('click', openCheckoutModal);
+
+      // Quick View controls
+      document.getElementById('qvCloseBtn')?.addEventListener('click', closeQuickView);
+      document.getElementById('qvAddToCartBtn')?.addEventListener('click', () => {
+        if (state.activeModalId != null) {
+          addToCart(state.activeModalId, {
+            color: state.selectedColor,
+            storage: state.selectedStorage,
+          });
+          closeQuickView();
+          openCart();
+        }
+      });
+      document.getElementById('qvWishlistBtn')?.addEventListener('click', () => {
+        if (state.activeModalId != null) toggleWishlist(state.activeModalId);
+      });
+
+      // Wishlist controls
+      document.getElementById('wishlistToggleBtn')?.addEventListener('click', openWishlist);
+      document.getElementById('wishlistCloseBtn')?.addEventListener('click', closeWishlist);
+
+      // Checkout form & confirmation
+      document.getElementById('checkoutCloseBtn')?.addEventListener('click', closeCheckoutModal);
+      document.getElementById('checkoutDoneBtn')?.addEventListener('click', closeCheckoutModal);
+      document.getElementById('checkoutForm')?.addEventListener('submit', (e) => {
+        e.preventDefault();
+        const name = document.getElementById('customerName').value.trim();
+        const phone = document.getElementById('customerPhone').value.trim();
+        const total = formatSom(getCartTotal());
+        const orderId = 'UZ-' + Math.floor(100000 + Math.random() * 900000);
+
+        document.getElementById('orderConfirmDetails').innerHTML = `
+          Rahmat, <strong>${name}</strong>!<br/>
+          Buyurtma raqami: <strong class="text-ink">${orderId}</strong><br/>
+          Summa: <strong class="text-accent">${total}</strong><br/>
+          Operatorimiz <strong>${phone}</strong> raqamiga tez orada bog'lanadi.
+        `;
+
+        // Clear cart completely
+        state.cart = [];
+        safeSaveJSON('smartstore_cart_v2', []);
+        updateBadges();
+        renderCart();
+        document.getElementById('checkoutForm').reset();
+
+        document.getElementById('checkoutFormView').classList.add('hidden');
+        document.getElementById('checkoutSuccessView').classList.remove('hidden');
+      });
+
+      // Close modals when clicking outside content
+      document.getElementById('quickViewModal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'quickViewModal') closeQuickView();
+      });
+      document.getElementById('wishlistModal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'wishlistModal') closeWishlist();
+      });
+      document.getElementById('checkoutModal')?.addEventListener('click', (e) => {
+        if (e.target.id === 'checkoutModal') closeCheckoutModal();
+      });
+    });
+  </script>
+</body>
+</html>
+</body>
+</html>
